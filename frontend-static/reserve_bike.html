@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve a Bike | Bike Sharing System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(rgba(13,110,253,0.8), rgba(13,110,253,0.8)),
+                    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYffmJg6UJn8rG94GJHDjQR6qpkLl_RsX8rQ&s') 
+                    no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reserve-container {
+      background-color: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      max-width: 600px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #0d6efd;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      width: 100%;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 0.6rem;
+    }
+    .form-label {
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<div class="reserve-container">
+  <h2>Reserve Your Bike</h2>
+
+  <!-- Placeholder messages -->
+  <div class="alert alert-success" style="display:none;">Your bike has been successfully reserved!</div>
+  <div class="alert alert-danger" style="display:none;">Error message placeholder</div>
+
+  <form method="POST" action="reserve_bike.php">
+    <div class="mb-3">
+        <label for="station" class="form-label">Select Station</label>
+        <select class="form-select" id="station" name="station" required>
+            <option value="">-- Choose Station --</option>
+            <option value="1">DOWNTOWN STATION</option>
+            <option value="2">RIVERFRONT STATION</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="bikeType" class="form-label">Bike Type</label>
+        <select class="form-select" id="bikeType" name="bikeType" required>
+            <option value="">-- Choose Bike Type --</option>
+            <option value="1">REGULAR</option>
+            <option value="2">ELECTRIC</option>
+            <option value="3">TANDEM</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="reservationTime" class="form-label">Reservation Start Time</label>
+      <input type="datetime-local" class="form-control" id="reservationTime" name="reservationTime" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="duration" class="form-label">Expected Duration (hours)</label>
+      <input type="number" class="form-control" id="duration" name="duration" placeholder="e.g., 2" min="1" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="paymentMethod" class="form-label">Payment Method</label>
+      <select class="form-select" id="paymentMethod" name="paymentMethod" required>
+        <option value="">-- Select Payment Method --</option>
+        <option value="CARD">Credit/Debit Card</option>
+        <option value="WALLET">Wallet</option>
+        <option value="CASH">Cash at Station</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="discountCode" class="form-label">Discount Code (optional)</label>
+      <input type="text" class="form-control" id="discountCode" name="discountCode" placeholder="Enter discount code if any">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+  </form>
+
+  <div class="text-center mt-3">
+    <small class="text-muted">You will receive a confirmation email after booking.</small>
+  </div>
+</div>
+
+</body>
+</html>
